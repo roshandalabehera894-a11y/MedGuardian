@@ -8,6 +8,17 @@ export type CvdTheme =
 export type TextScale = "normal" | "large" | "elder";
 export type LayoutMode = "split" | "elder";
 
+export interface UserProfile {
+  id: string;
+  email: string;
+  full_name: string;
+  provider: string;
+  avatar_url?: string;
+  age_group: string;
+  allergies: string[];
+  existing_conditions: string[];
+}
+
 export interface DemoScenario {
   id: string;
   title: string;
@@ -188,4 +199,36 @@ export const api = {
       monographs: Array<Record<string, any>>;
       pricing: Array<Record<string, any>>;
     }>(`/api/knowledge/search?q=${encodeURIComponent(q)}`),
+
+  authRegister: (body: { full_name: string; email: string; password: string; age_group?: string }) =>
+    fetchJson<{ token: string; user: UserProfile }>("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+
+  authLogin: (body: { email: string; password: string }) =>
+    fetchJson<{ token: string; user: UserProfile }>("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+
+  authOAuth: (body: { provider: "google" | "facebook" | "apple" | "guest"; full_name?: string; email?: string; age_group?: string }) =>
+    fetchJson<{ token: string; user: UserProfile }>("/api/auth/oauth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+
+  authMe: (token: string) =>
+    fetchJson<{ user: UserProfile }>("/api/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  authLogout: (token: string) =>
+    fetchJson<{ ok: boolean }>("/api/auth/logout", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
 };

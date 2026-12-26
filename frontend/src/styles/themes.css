@@ -26,6 +26,8 @@
   --safe-border: #6ee7b7;
   --orb-1: rgba(37, 99, 235, 0.34);
   --orb-2: rgba(99, 102, 241, 0.22);
+  --luxury-hero: linear-gradient(135deg, #4b78a8 0%, #6d98c4 48%, #93b8dc 100%);
+  --luxury-botanical: linear-gradient(145deg, #0d1d42 0%, #1c3a75 55%, #3761a8 100%);
 }
 
 [data-theme="deuteranopia"] {
@@ -53,6 +55,8 @@
   --safe-border: #56b4e9;
   --orb-1: rgba(0, 114, 178, 0.32);
   --orb-2: rgba(230, 159, 0, 0.22);
+  --luxury-hero: linear-gradient(135deg, #005587 0%, #0072b2 55%, #56b4e9 100%);
+  --luxury-botanical: linear-gradient(145deg, #0b132b 0%, #004c75 60%, #0072b2 100%);
 }
 
 [data-theme="tritanopia"] {
@@ -80,6 +84,8 @@
   --safe-border: #2dd4bf;
   --orb-1: rgba(13, 122, 114, 0.28);
   --orb-2: rgba(185, 28, 28, 0.18);
+  --luxury-hero: linear-gradient(135deg, #0b5d57 0%, #0d7a72 52%, #3ca69e 100%);
+  --luxury-botanical: linear-gradient(145deg, #18181b 0%, #0c4d48 55%, #0d7a72 100%);
 }
 
 [data-theme="high-contrast-light"] {
@@ -107,6 +113,8 @@
   --safe-border: #005a32;
   --orb-1: rgba(0, 57, 166, 0.12);
   --orb-2: rgba(0, 0, 0, 0.06);
+  --luxury-hero: linear-gradient(135deg, #002770 0%, #0039a6 100%);
+  --luxury-botanical: #000000;
 }
 
 [data-theme="high-contrast-dark"] {
@@ -134,4 +142,6 @@
   --safe-border: #34d399;
   --orb-1: rgba(96, 165, 250, 0.22);
   --orb-2: rgba(129, 140, 248, 0.16);
+  --luxury-hero: linear-gradient(135deg, #10244a 0%, #1d3b70 55%, #285296 100%);
+  --luxury-botanical: linear-gradient(145deg, #090f1e 0%, #172a52 60%, #24407a 100%);
 }
