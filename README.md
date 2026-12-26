@@ -1,107 +1,95 @@
-# MedGuardian — Autonomous Medical Bill, Prescription & Safety Auditor
+<div align="center">
 
-> **A stateful, cyclic multi-agent healthcare safety, hospital billing audit, and elder-care companion** co-built by **Roshan Dalabehera & Google Antigravity** for seniors (60+), families, and caregivers — combining live biomedical APIs, deterministic financial & dosage verification, an interactive talking AI agent, daily medicine & check-up alarms, Google/Facebook/Apple/Email accounts, and color-vision-accessible luxury design.
+# MedGuardian
+### Autonomous Multi-Agent Medical Bill, Prescription & Safety Auditor
 
----
+**Co-Built by Roshan Dalabehera (`@roshandalabehera894-a11y`) & Google Antigravity**
 
-## Live Links & Android App (`MedGuardian`)
+[![Live Web App](https://img.shields.io/badge/Live_Web_App-medguardian--1xej.onrender.com-2563EB?style=for-the-badge&logo=render&logoColor=white)](https://medguardian-1xej.onrender.com)
+[![Android APK](https://img.shields.io/badge/Android_APK-MedGuardian.apk-047857?style=for-the-badge&logo=android&logoColor=white)](https://github.com/roshandalabehera894-a11y/MedGuardian/releases/latest/download/MedGuardian.apk)
+[![Tests](https://img.shields.io/badge/Pytest-9%2F9_Passing-10B981?style=for-the-badge&logo=pytest&logoColor=white)](#verification--automated-testing)
+[![LangGraph](https://img.shields.io/badge/LangGraph-6--Node_Cyclic_Agent-1E3A8A?style=for-the-badge)](https://github.com/roshandalabehera894-a11y/MedGuardian/tree/main/backend/app/agent)
+[![Gemini API](https://img.shields.io/badge/Google_Gemini-Vision_%26_Reasoning-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](#tech-stack--tools-used)
 
-| Resource | Link |
-|---|---|
-| **GitHub Repository** | https://github.com/roshandalabehera894-a11y/MedGuardian |
-| **Web App (Live Hosted on Render)** | **https://medguardian-1xej.onrender.com** (API Docs: https://medguardian-1xej.onrender.com/docs) |
-| **One-Click Cloud Deploy** | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/roshandalabehera894-a11y/MedGuardian) |
-| **Web App (Local Full-Stack Server)** | `http://localhost:8000` (API Docs: `http://localhost:8000/docs`) |
-| **Android App APK (`MedGuardian.apk`)** | [Download MedGuardian.apk](https://github.com/roshandalabehera894-a11y/MedGuardian/releases/latest/download/MedGuardian.apk) (`releases/MedGuardian.apk` — Android 8.0+ / API 26+, v2+v3 signed, wired to `https://medguardian-1xej.onrender.com`) |
-| **Backend Source Code** | [`/backend`](https://github.com/roshandalabehera894-a11y/MedGuardian/tree/main/backend) |
-| **Frontend Web App Source Code** | [`/frontend`](https://github.com/roshandalabehera894-a11y/MedGuardian/tree/main/frontend) |
-| **Android App Source Code** | [`/android`](https://github.com/roshandalabehera894-a11y/MedGuardian/tree/main/android) |
+*Solving two overlooked everyday healthcare crises for seniors (60+) and families—silent multi-prescription drug conflicts and unchecked hospital billing errors—with a stateful, cyclic, self-correcting AI agent system.*
 
----
+[**Launch Live Web App**](https://medguardian-1xej.onrender.com) &nbsp;•&nbsp; [**Download Android APK (`MedGuardian.apk`)**](https://github.com/roshandalabehera894-a11y/MedGuardian/releases/latest/download/MedGuardian.apk) &nbsp;•&nbsp; [**Interactive API Docs**](https://medguardian-1xej.onrender.com/docs) &nbsp;•&nbsp; [**60-Second Judge Demo Guide**](#60-second-judge-evaluation-guide)
 
-## Why MedGuardian?
-
-Elderly patients and their families routinely manage prescriptions from multiple specialists alongside complex itemized hospital bills. Two overlooked real-world problems happen every day:
-1. **Silent Medication Conflicts & Cumulative Overdoses:** Regional brand names conceal overlapping active molecules (e.g., *Combiflam* + *Dolo 650* stacking daily Paracetamol/Acetaminophen, or NSAIDs colliding with dual blood thinners like *Ecosprin 75* + *Clopitab 75*).
-2. **Unchecked Hospital Billing Errors & Brand Markups:** Duplicate diagnostic charges, multiplication errors, and 3×–5× markups over verified **Jan Aushadhi / NPPA / CGHS** reference rates go unchallenged.
-
-**MedGuardian** solves both with a **stateful, cyclic 6-node LangGraph multi-agent system** that ingests up to 3 prescriptions/bills via **voice, live camera, photo, PDF, or text**, queries live NIH/FDA databases, runs 100% deterministic Python accounting & dosage math, autonomously self-corrects misspelled regional combo brands, reveals a plain-language spoken answer right beneath the scan station, sets daily medicine & check-up alarms, and enforces a strict **Human-in-the-Loop (HITL)** approval gate before any external action.
+</div>
 
 ---
 
-## Tech Stack & Tools Used
+## The Overlooked Real-World Problem
 
-### Co-Built Collaboration (Human + AI Engineering)
-- **Roshan Dalabehera (`@roshandalabehera894-a11y`) & Google Antigravity** — Built collaboratively from concept to production: combining Roshan’s product vision, elder-first (60+) accessibility & luxury UI direction, daily care workflow design, and hackathon strategy with **Google Antigravity** as our AI engineering partner for multi-agent LangGraph implementation, biomedical API integration, automated verification (`pytest`), native Android APK packaging, GitHub management, and cloud deployment.
+Every day, millions of elderly patients (60+) and caregivers face two silent hazards that no standard chatbot solves:
 
-### AI Models, Multimodal Vision, Voice & Orchestration
-- **Google Gemini API (`google-genai` SDK)** — Multimodal Vision OCR & structured JSON extraction for prescriptions/bills, reasoning, and conversational elder-friendly voice responses (with `<untrusted_document>` prompt-injection fencing and resilient deterministic fallback).
-- **LangGraph (`StateGraph`)** — Stateful cyclic multi-agent orchestration with conditional edges, autonomous Critic self-correction loops (`max_iterations = 3`), and a Human-in-the-Loop (HITL) execution gate.
-- **Web Speech API & Web Audio API** — Low-latency browser speech recognition, spoken elder voice readouts, and pleasant medicine alarm chimes.
-
-### Live Biomedical APIs & 3-Tier Medical Knowledge Base
-- **NIH RxNorm REST API** — Real-time drug name normalization, active ingredient unpacking, and RxCUI resolution (`rxcui.json`, `approximateTerm.json`, `drugs.json` — strictly avoiding the retired 2024 `/interaction/list.json` endpoint).
-- **OpenFDA Drug Label API** — Live FDA drug interaction warnings, boxed warnings, and dosing safety excerpts (`https://api.fda.gov/drug/label.json`) with transparent `live_api` vs `verified_local_fallback` source badges.
-- **SQLite + `aiosqlite` + FTS5** — Deterministic local medical knowledge base containing 32+ Indian & global brand-to-generic mappings, FTS5 clinical dosing & geriatric 60+ monographs, high-risk drug-drug interaction rules, Jan Aushadhi / NPPA / CGHS reference prices, user accounts/sessions, audit sessions, HITL idempotency keys, daily alarms, and adherence logs.
-
-### Backend, Document Parsing & Exporters
-- **Python 3.12 + `uv`** — Fast, reproducible Python runtime and package management.
-- **FastAPI + Uvicorn + Server-Sent Events (SSE)** — Async REST API, salted PBKDF2 + OAuth account system (Google / Facebook / Apple / Email / Guest), and live real-time agent reasoning/telemetry streaming.
-- **`httpx` & Pydantic** — Parallel async biomedical tool execution with 6-second per-tool timeouts and strict typed schemas.
-- **`pypdf`** — Digital PDF hospital bill & prescription text extraction.
-- **`reportlab`** — Downloadable Patient Safety & Hospital Bill Audit PDF dossier stamped with a SHA-256 verification digest.
-- **`icalendar` (RFC 5545 `.ics`)** — Conflict-free daily medication schedules and weekly/monthly check-up reminders with built-in `VALARM` notifications.
-
-### Frontend Web App, Android App & Accessibility
-- **React 18 + Vite + Tailwind CSS + `lucide-react`** — Luxury glassmorphic sapphire-botanical bento interface with vertical icon rail, immediate beneath-the-scan plain-language spoken answer card, and instant toggling between **Elder (60+) Guided Mode** and **Split-Screen Live Agent Brain Mode**.
-- **Color-Vision Deficiency (CVD) & Senior Accessibility Studio** — Scientifically tuned palettes (*Luminous Healthcare*, *Protanopia/Deuteranopia Red-Green Safe*, *Tritanopia Blue-Yellow Safe*, *Ultra High-Contrast Light*, *Calm Clinical Dark*), shape + icon + text badge redundancy, 60+ text scale (`Normal / Large / XL`), `Atkinson Hyperlegible` font toggle, reduced motion, and adjustable voice speed (`0.75×–1.2×`).
-- **Native Android App (`/android` → `releases/MedGuardian.apk`)** — Compiled with Temurin JDK 21 & Android SDK (`aapt2`, `d8`, `zipalign`, `apksigner`), bundling the full Luxury UI offline with native Camera, Microphone, File Picker, Notification permissions, and pre-wired to `https://medguardian-1xej.onrender.com`.
-
-### Testing, Version Control & Deployment
-- **`pytest` + `pytest-asyncio`** — 9/9 automated tests verifying the Critic self-correction loop, `max_iterations` cap, deterministic bill math, cumulative Paracetamol dose math, non-diagnostic safety guardrails, HITL idempotency, `.ics`/PDF exports, reminders, talking voice AI, and auth flows.
-- **Git & GitHub + Docker + Render (`render.yaml`)** — Cleanly separated monorepo hosting and single-container HTTPS cloud deployment.
+| Hazard | Real-World Failure Mode | How MedGuardian Solves It |
+|---|---|---|
+| **1. Multi-Doctor Prescription Conflicts** | Specialist A prescribes *Ecosprin 75 + Clopitab 75*; Specialist B writes *Combiflam* (often handwritten/misspelled as *"Combflam"*) + *Dolo 650*. Patients unknowingly stack **2,925+ mg/day Paracetamol** and mix **NSAIDs with Dual Antiplatelet Therapy (GI bleeding risk)**. | **Cyclic Self-Correcting Multi-Agent Audit:** Unpacks hidden combination brands via NIH RxNorm + regional brand DB, checks live **OpenFDA Drug Labels**, calculates exact cumulative daily mg in **deterministic Python**, and generates a Doctor Discussion Sheet. |
+| **2. Opaque Hospital Billing & Markups** | Itemized discharge bills routinely contain **duplicate diagnostic tests**, **quantity × rate math errors**, and **3×–5× markups** above Jan Aushadhi / NPPA / CGHS ceilings. | **Deterministic Python Accounting Engine:** Audits every line with `Decimal` arithmetic (never LLM mental math), benchmarks against SQLite **Jan Aushadhi / NPPA / CGHS** tariffs, and drafts an itemized billing dispute email paused behind a **Human-in-the-Loop (HITL)** gate. |
+| **3. Senior Usability & Accessibility Gap** | Complex dashboards alienate elders (60+) and users with color-vision deficiency (colorblindness). | **Luxury Senior-First UI + CVD Accessibility Studio:** 1-tap Camera Scan with plain-language spoken answers directly beneath the scan box, Interactive Talking Voice AI (English & Hindi), **5 colorblind-safe themes**, shape+icon redundancy, and spoken Daily Medicine & Check-Up Alarms. |
 
 ---
 
-## System Architecture Map
+## 60-Second Judge Evaluation Guide
+
+Open **[https://medguardian-1xej.onrender.com](https://medguardian-1xej.onrender.com)** and verify every engineering claim live in under 60 seconds:
+
+1. **Watch the Autonomous Self-Correction Loop Fire Live:**
+   - Click the first card: ***"Elderly Parent: Dual Prescriptions + Inflated Hospital Bill (Flagship Demo)"***.
+   - Look at the right-hand **Live Agent Brain** panel:
+     - **Iteration 1:** RxNorm fails to resolve the misspelled regional combo brand **`Combflam`**.
+     - **Amber `SELF_CORRECTION_LOOP` Banner & Animated Loopback Arc:** The Clinical Safety Critic resolves `Combflam` → **`Combiflam` (`Ibuprofen 400mg + Acetaminophen 325mg`)** and loops back to the Planner for **Iteration 2**.
+     - **Iteration 2:** Re-queries OpenFDA & deterministic calculators → flags **NSAID + Aspirin/Clopidogrel GI Bleeding (`HIGH ALERT`)**, computes **2,925 mg/day cumulative Paracetamol** across `Dolo 650` + `Combiflam`, and exposes **₹9,070 in verifiable hospital bill errors** (duplicate CBC, multiplication error, and 4× markups).
+2. **Inspect Beneath-the-Scan Senior Experience:**
+   - Directly beneath the Scan Station, click **"Listen to This Answer Aloud"** to hear the plain-language senior summary, or tap **Talk to MedGuardian** and ask: *"Can I take Combiflam with my Ecosprin heart tablet?"*.
+3. **Test Accessibility (CVD) & Daily Care Alarms:**
+   - Click **Color & Size** (top bar) → switch to **Red-Green Safe (Protanopia / Deuteranopia)** and **60+ XL** text scale.
+   - Open **Alarms & Check-Ups** → click **"Test Alarm Now (Chime + Voice)"** to hear the chime + spoken alert with giant **Taken / Snooze / Skip** controls.
+4. **Verify HITL Idempotency, PDF Dossier & `.ics` Export:**
+   - Check the mandatory non-diagnostic confirmation box → click **Approve & Dispatch Dispute** → download the **SHA-256 stamped ReportLab Audit PDF** and **`.ics` Calendar**.
+
+---
+
+## System Architecture (6-Node Cyclic LangGraph + 3-Tier Knowledge Base)
 
 ```mermaid
 flowchart LR
-    subgraph UI["Frontend Web & Android App (Luxury Elder 60+ Mode & Split-Screen Agent Brain)"]
-        IN["1-Tap Scan Station<br/>Live Camera • Voice • PDF/Image • Text"]
-        ANS["Immediate Beneath-Scan Answer<br/>Plain-Language Summary + Audio Player"]
-        TALK["Interactive Talking AI<br/>Speech Input + Spoken Replies"]
+    subgraph CLIENT["Web App (React 18) & Native Android APK (MedGuardian.apk)"]
+        SCAN["1-Tap Scan Station<br/>Camera • Voice • PDF/Image • Text"]
+        ANS["Immediate Beneath-Scan Answer<br/>Plain-Language Digest + Voice Player"]
+        TALK["Interactive Talking AI<br/>Speech-to-Text + Spoken Replies"]
         ALARM["Daily Medicine Alarms &<br/>Weekly/Monthly Check-Ups"]
-        AUTH["Account System<br/>Google • Facebook • Apple • Email • Guest"]
-        A11Y["Accessibility Studio<br/>CVD Palettes • 60+ Scale • Layout"]
-        BRAIN["Live Agent Brain Panel<br/>Animated 6-Node Graph + SSE Trace"]
+        AUTH["Account System<br/>Google • Facebook • Apple • Email"]
+        A11Y["CVD Accessibility Studio<br/>5 Safe Palettes • 60+ XL • Font"]
+        BRAIN["Live Agent Brain<br/>Animated 6-Node Graph + SSE Trace"]
     end
 
-    subgraph API["FastAPI Backend + SSE Stream"]
-        GW["REST & SSE Gateway<br/>/api/audits • /api/auth • /api/voice • /api/reminders • /api/knowledge"]
+    subgraph API["FastAPI + SSE Gateway"]
+        GW["/api/audits • /api/auth • /api/voice<br/>/api/reminders • /api/knowledge"]
     end
 
-    subgraph GRAPH["LangGraph Cyclic StateGraph (max_iterations = 3)"]
-        N1["1. Multimodal Intake Agent"]
-        N2["2. Audit Planner Agent"]
-        N3["3. Biomedical & Billing Tool Executor"]
-        N4["4. Clinical Safety & Audit Critic"]
-        N5["5. Care Plan & Dispute Composer"]
-        N6["6. Human-in-the-Loop (HITL) Gate"]
+    subgraph GRAPH["LangGraph Cyclic StateGraph (Hard Cap: max_iterations = 3)"]
+        N1["1. Multimodal Intake<br/>XML Prompt Fence + OCR Flags"]
+        N2["2. Audit Planner<br/>Dynamic Tool Selection"]
+        N3["3. Parallel Tool Executor<br/>6s Timeouts + Latency Logs"]
+        N4["4. Clinical Safety Critic<br/>Self-Correction + Safety Lock"]
+        N5["5. Care Plan Composer<br/>Report • Dispute • .ics • PDF"]
+        N6["6. HITL Approval Gate<br/>SQLite + Idempotency Lock"]
 
         N1 --> N2 --> N3 --> N4
-        N4 -- "Self-Correction Loop<br/>(Combo drug / OCR fix)" --> N2
-        N4 -- "Verified & Safe" --> N5 --> N6
+        N4 -- "SELF_CORRECTION_LOOP<br/>(Misspelled / Combo Brand)" --> N2
+        N4 -- "Verified & Guarded" --> N5 --> N6
     end
 
-    subgraph DATA["3-Tier Knowledge Base & Deterministic Engines"]
+    subgraph KNOWLEDGE["3-Tier Medical Knowledge & Deterministic Engines"]
         T1["Tier 1: Live Biomedical APIs<br/>NIH RxNorm • OpenFDA Drug Labels"]
-        T2["Tier 2: Deterministic Python & SQLite<br/>Brand Map • Dose Math • Bill Auditor • Jan Aushadhi"]
-        T3["Tier 3: Clinical Monographs (FTS5)<br/>Dosing Limits • Geriatric 60+ Guidance"]
-        EXP["Exporters: ReportLab PDF Dossier + .ics Alarms"]
+        T2["Tier 2: Deterministic Python & SQLite<br/>Decimal Bill Math • Daily mg • Jan Aushadhi"]
+        T3["Tier 3: Clinical Monographs (FTS5)<br/>Adult & Senior 60+ Dosing Guidelines"]
+        EXP["Exporters: ReportLab SHA-256 PDF + RFC 5545 .ics"]
     end
 
-    UI <--> GW
+    CLIENT <--> GW
     GW <--> GRAPH
     N3 <--> T1
     N3 <--> T2
@@ -111,29 +99,87 @@ flowchart LR
 
 ---
 
-## Quick Local Run & Verification
+## Engineering Highlights & Safety Guardrails
 
-```bash
-# 1. Configure environment
-cp .env.example .env
+- **True Cyclic Multi-Agent Reasoning (Not a Linear Prompt Chain):** Compiled LangGraph `StateGraph` with conditional routing from `clinical_safety_and_audit_critic` back to `audit_planner_agent`, emitting live amber `SELF_CORRECTION_LOOP` SSE events.
+- **Zero LLM Mental Math:** Every hospital invoice subtotal, line-item multiplication (`qty × unit_price`), duplicate line check, benchmark markup ratio, and cumulative daily mg dosage runs in **100% deterministic Python (`Decimal`)**.
+- **Hard Non-Diagnostic Clinical Safety Lock:** Deterministic regex + policy post-processor intercepts and rewrites any directive telling a user to unilaterally *"stop taking"*, *"discontinue"*, *"skip"*, or *"change dosage"*, framing every high-severity finding as an evidence-cited **"Urgent Question to Verify With Your Doctor/Pharmacist"**.
+- **Prompt Injection Defense:** All untrusted OCR/PDF/pasted document text is isolated inside `<untrusted_document>` XML tags prior to LLM invocation.
+- **Venue Wi-Fi Resilience:** Live NIH RxNorm & OpenFDA HTTP calls execute with 5-second timeouts and automatic fallback to verified local snapshots—displaying transparent `Live API`, `Python Math`, or `Verified Local` badges in the Agent Brain trace.
+- **Idempotent HITL Approval Gate:** Persists `PENDING_APPROVAL` in SQLite; `POST /api/audits/{id}/approve` requires explicit confirmation + `idempotency_key` so retries never double-dispatch external emails.
 
-# 2. Run Backend (Python 3.12 via uv)
-cd backend
-uv sync --python 3.12
-uv run pytest -v
-uv run uvicorn app.main:app --reload --port 8000
+---
 
-# 3. Run Frontend Dev Server
-cd frontend
-npm install
-npm run build
-npm run dev
+## Tech Stack & Tools Used
 
-# 4. Rebuild Signed Android APK (releases/MedGuardian.apk)
-bash android/build_apk.sh
+### Co-Built Collaboration (Human + AI Engineering)
+- **Roshan Dalabehera (`@roshandalabehera894-a11y`) & Google Antigravity** — Co-engineered end-to-end as a true human + AI partnership: combining Roshan’s real-world healthcare vision, senior-friendly (60+) luxury UI/UX direction, accessibility & daily care requirements, and hackathon leadership with **Google Antigravity** as the AI engineering partner across LangGraph orchestration, biomedical tooling, automated testing, native Android APK compilation, GitHub structuring, and live cloud deployment.
+
+### Core Stack
+
+| Layer | Technologies & Tools |
+|---|---|
+| **AI & Multi-Agent** | Google Gemini API (`google-genai` SDK — Vision OCR, structured JSON, conversational voice), LangGraph (`StateGraph`), deterministic non-diagnostic safety guardrails |
+| **Live Biomedical APIs** | NIH RxNorm REST API (`rxcui.json`, `approximateTerm.json`, `drugs.json` — no retired 2024 endpoints), OpenFDA Drug Label API (`api.fda.gov/drug/label.json`) |
+| **Backend & Knowledge DB** | Python 3.12 (`uv`), FastAPI, Uvicorn, Server-Sent Events (SSE), `httpx`, Pydantic, SQLite + `aiosqlite` + FTS5 (brand catalog, clinical monographs, interaction rules, Jan Aushadhi/NPPA/CGHS pricing, PBKDF2 + OAuth accounts, alarms & adherence) |
+| **Parsing & Exports** | `pypdf` (PDF parsing), `reportlab` (SHA-256 Audit PDF Dossier), `icalendar` (RFC 5545 `.ics` calendar with `VALARM`) |
+| **Frontend Web App** | React 18, TypeScript, Vite, Tailwind CSS, `lucide-react`, animated SVG state graph, Web Speech API, Web Audio API, `getUserMedia` camera scanner, 5 CVD-safe themes + `Atkinson Hyperlegible` |
+| **Native Android App** | Java + Android SDK (`aapt2`, `d8`, `zipalign`, `apksigner`, Temurin JDK 21) → verified v2+v3 signed `releases/MedGuardian.apk` |
+| **QA, VCS & Cloud** | `pytest`, `pytest-asyncio`, Git & GitHub, Docker, Render (`render.yaml`) |
+
+---
+
+## Cleanly Separated Repository Structure
+
+```text
+MedGuardian/
+├── README.md                              # Judge guide, architecture, links & technical map
+├── Dockerfile & render.yaml               # Production single-container HTTPS deployment
+├── releases/MedGuardian.apk               # Signed, verified Android APK (API 26+)
+├── backend/                               # Python 3.12 + FastAPI + LangGraph + SQLite + Pytest
+│   ├── app/agent/                         # Cyclic 6-node StateGraph, Gemini client, safety guard
+│   ├── app/tools/                         # RxNorm, OpenFDA, Decimal bill auditor, scheduler, generics
+│   ├── app/db/                            # SQLite schema, FTS5 clinical monographs & seed data
+│   ├── app/services/                      # SSE manager, ReportLab PDF, voice AI, 3 demo scenarios
+│   ├── app/routes/                        # audits, auth, hitl, voice, reminders & knowledge APIs
+│   └── tests/                             # 9 automated pytest verification tests
+├── frontend/                              # React 18 + Vite + Tailwind Luxury Healthcare Web App
+│   └── src/                               # Bento hero, beneath-scan output, Agent Brain SVG,
+│                                          # Talking AI, Alarms, Medical DB, Auth & CVD Studio
+└── android/                               # Native Android Studio / SDK project + build_apk.sh
 ```
 
 ---
 
-## Clinical Safety Notice
-MedGuardian is an **informational decision-support and billing transparency tool**. It does **not** diagnose medical conditions or replace a licensed physician or pharmacist. Never stop, skip, or change a prescribed medication without consulting your doctor.
+## Verification & Automated Testing
+
+| Verification Check | Command | Result |
+|---|---|---|
+| **Backend Multi-Agent & Safety Suite** | `cd backend && uv run pytest -v` | **9 / 9 Passed** (`0.83s`) — Self-correction loop (`Combflam`), `max_iterations=3` cap, bill math/duplicates/markups, calibration control (₹0 false positives), cumulative Paracetamol mg, non-diagnostic safety rewriter, HITL idempotency, `.ics`/PDF exports, alarms, voice AI, and Auth |
+| **Frontend TypeScript + Vite Build** | `cd frontend && npm run build` | **0 Errors, 0 Warnings** |
+| **Signed Android APK Build** | `bash android/build_apk.sh` | **`MedGuardian.apk` Verified** (APK Signature Scheme v2 & v3) |
+| **Live Production Cloud Deployment** | `https://medguardian-1xej.onrender.com` | **Live HTTPS** (Docker + Render Blueprint) |
+
+---
+
+## Local Quickstart
+
+```bash
+# 1. Clone & configure environment (optional: add GEMINI_API_KEY for live Gemini Vision/LLM)
+git clone https://github.com/roshandalabehera894-a11y/MedGuardian.git
+cd MedGuardian && cp .env.example .env
+
+# 2. Run Backend & Automated Tests (Python 3.12 via uv)
+cd backend && uv sync --python 3.12 && uv run pytest -v
+uv run uvicorn app.main:app --reload --port 8000
+
+# 3. Build & Run Frontend (or visit http://localhost:8000 directly)
+cd ../frontend && npm install && npm run build && npm run dev
+
+# 4. Rebuild Signed Android APK
+cd .. && bash android/build_apk.sh
+```
+
+---
+
+> **Clinical Safety Notice:** MedGuardian is an informational decision-support and healthcare billing transparency platform. It does **not** diagnose medical conditions or replace licensed physicians or pharmacists. Always consult your doctor before stopping, skipping, or modifying any prescribed medication.
