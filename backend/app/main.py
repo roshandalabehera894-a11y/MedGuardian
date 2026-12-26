@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from app.config import ROOT_DIR, settings
 from app.db.database import init_db
 from app.routes.audits import router as audits_router
+from app.routes.auth import router as auth_router
 from app.routes.hitl import router as hitl_router
 from app.routes.knowledge import router as knowledge_router
 from app.routes.reminders import router as reminders_router
@@ -40,6 +41,7 @@ app.add_middleware(
 )
 
 app.include_router(audits_router)
+app.include_router(auth_router)
 app.include_router(hitl_router)
 app.include_router(voice_router)
 app.include_router(reminders_router)

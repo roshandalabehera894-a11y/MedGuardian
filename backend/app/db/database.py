@@ -125,6 +125,26 @@ CREATE TABLE IF NOT EXISTS adherence_logs (
     logged_at TEXT NOT NULL,
     FOREIGN KEY (reminder_id) REFERENCES reminders(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    email TEXT UNIQUE NOT NULL,
+    full_name TEXT NOT NULL,
+    provider TEXT NOT NULL DEFAULT 'email',
+    avatar_url TEXT DEFAULT '',
+    password_hash TEXT DEFAULT '',
+    age_group TEXT DEFAULT 'Senior 65+',
+    allergies_json TEXT DEFAULT '[]',
+    conditions_json TEXT DEFAULT '[]',
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_sessions (
+    token TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
 """
 
 
