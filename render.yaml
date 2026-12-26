@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: medguardian
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: CLINICAL_API_MODE
+        value: live
+      - key: PORT
+        value: "8000"
