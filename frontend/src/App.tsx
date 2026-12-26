@@ -3,7 +3,6 @@ import {
   AlarmClock,
   Bell,
   BookOpen,
-  Cpu,
   Heart,
   Home,
   LogIn,
@@ -14,6 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { BOTANICAL_BG_IMG } from "./assets/luxuryArt";
+import { DOC_CARDIO_IMG } from "./assets/doctorPortraits";
 import { AccessibilityProvider, useAccessibility } from "./context/AccessibilityContext";
 import { useAuditStream } from "./hooks/useAuditStream";
 import { api, type DemoScenario, type UserProfile } from "./lib/api";
@@ -32,12 +32,15 @@ const AUTH_TOKEN_KEY = "medguardian_auth_token_v1";
 
 function BotanicalSproutLogo() {
   return (
-    <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-      <path d="M18 30V16" stroke="#3b68a8" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M18 22C12 22 9 17 9 12C14 12 18 15 18 22Z" fill="#5e88c9" />
-      <path d="M18 20C24 20 27 15 27 10C22 10 18 13 18 20Z" fill="#3b68a8" />
-      <circle cx="18" cy="11" r="3" fill="#82ace3" />
-      <path d="M10 30C13 28.2 23 28.2 26 30" stroke="#7c9fd1" strokeWidth="1.8" strokeLinecap="round" />
+    <svg viewBox="0 0 38 38" className="w-9 h-9" aria-hidden="true">
+      <path d="M19 31V17" stroke="#456EB0" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M19 23C12.5 23 9.5 18 9.5 12.5C14.8 12.5 19 15.8 19 23Z" fill="#638FD0" />
+      <path d="M19 21C25.5 21 28.5 16 28.5 10.5C23.2 10.5 19 13.8 19 21Z" fill="#3C65A7" />
+      <path
+        d="M19 14.5C19 14.5 15.6 12.2 15.6 9.8C15.6 8.3 16.8 7.3 18.1 7.8C18.6 8 18.9 8.4 19 8.9C19.1 8.4 19.4 8 19.9 7.8C21.2 7.3 22.4 8.3 22.4 9.8C22.4 12.2 19 14.5 19 14.5Z"
+        fill="#4D79BD"
+      />
+      <path d="M10.5 31.2C14 29.2 24 29.2 27.5 31.2" stroke="#85A7DA" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -154,11 +157,11 @@ function MedGuardianShell() {
 
   return (
     <div
-      className="min-h-screen w-full p-2 sm:p-5 lg:p-7 pb-24 md:pb-7 transition-all"
+      className="min-h-screen w-full p-2.5 sm:p-5 lg:p-6 pb-24 md:pb-6 transition-all"
       style={
         showBotanicalWallpaper
           ? {
-              backgroundImage: `linear-gradient(155deg, rgba(164, 190, 224, 0.45) 0%, rgba(212, 224, 244, 0.55) 100%), url(${BOTANICAL_BG_IMG})`,
+              backgroundImage: `linear-gradient(155deg, rgba(154, 182, 222, 0.34) 0%, rgba(206, 220, 244, 0.44) 100%), url(${BOTANICAL_BG_IMG})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundAttachment: "fixed",
@@ -166,18 +169,18 @@ function MedGuardianShell() {
           : { background: "var(--bg-canvas)" }
       }
     >
-      {/* FLOATING CRISP-WHITE LUXURY TABLET FRAME (exact tribute to reference photo!) */}
+      {/* FLOATING CRISP-WHITE LUXURY TABLET CANVAS (1-to-1 match to reference photo!) */}
       <div
-        className="max-w-[1440px] mx-auto rounded-[32px] sm:rounded-[40px] shadow-[0_30px_90px_-20px_rgba(30,58,138,0.32)] border overflow-hidden flex min-h-[calc(100vh-3.5rem)]"
-        style={{ background: "var(--surface)", borderColor: "rgba(255,255,255,0.75)" }}
+        className="max-w-[1380px] mx-auto rounded-[34px] sm:rounded-[40px] shadow-[0_32px_90px_-16px_rgba(28,56,128,0.34)] border flex items-start"
+        style={{ background: "var(--surface)", borderColor: "rgba(255,255,255,0.85)" }}
       >
-        {/* LEFT CRISP-WHITE VERTICAL ICON RAIL (exact match to photo sidebar!) */}
+        {/* LEFT CRISP-WHITE STICKY VERTICAL ICON RAIL (All icons always visible above the fold!) */}
         <aside
-          className="hidden md:flex flex-col items-center justify-between w-20 shrink-0 py-7 border-r"
+          className="hidden md:flex flex-col items-center justify-between w-[80px] shrink-0 sticky top-5 h-[calc(100vh-3rem)] max-h-[820px] min-h-[600px] py-6 border-r rounded-l-[40px]"
           style={{ background: "var(--surface)", borderColor: "var(--border-subtle)" }}
           aria-label="MedGuardian Sidebar"
         >
-          {/* Top Botanical Heart-Leaf Mark */}
+          {/* Top Botanical Heart-Sprout Mark */}
           <button
             type="button"
             onClick={() => setSection("audit")}
@@ -187,19 +190,19 @@ function MedGuardianShell() {
             <BotanicalSproutLogo />
           </button>
 
-          {/* Center Minimal Line Icons matching photo (Home, Trends/Brain, Heart/Voice, Shield/DB, Bell/Alarms) */}
-          <nav className="flex flex-col items-center gap-3">
+          {/* Center Minimal Line Icons matching photo (Home, Activity/Brain, Heart/Voice, Shield/DB, Bell/Alarms) */}
+          <nav className="flex flex-col items-center gap-3.5">
             <button
               type="button"
               onClick={() => setSection("audit")}
               title="Health Overview & Scan"
-              className="w-11 h-11 rounded-2xl flex items-center justify-center transition-all"
+              className="w-11 h-11 rounded-[16px] flex items-center justify-center transition-all"
               style={{
-                background: section === "audit" ? "var(--accent-soft)" : "transparent",
-                color: section === "audit" ? "var(--accent)" : "var(--text-secondary)",
+                background: section === "audit" ? "#EEF3FC" : "transparent",
+                color: section === "audit" ? "#3B68A8" : "#64748B",
               }}
             >
-              <Home className="w-5 h-5" />
+              <Home className="w-[21px] h-[21px]" strokeWidth={1.85} />
             </button>
 
             <button
@@ -209,139 +212,107 @@ function MedGuardianShell() {
                 updateSettings({ layoutMode: settings.layoutMode === "split" ? "elder" : "split" });
               }}
               title={settings.layoutMode === "split" ? "Hide Live Agent Brain" : "Show Live Agent Brain"}
-              className="w-11 h-11 rounded-2xl flex items-center justify-center transition-all"
+              className="w-11 h-11 rounded-[16px] flex items-center justify-center transition-all"
               style={{
-                background: isSplit ? "var(--accent-soft)" : "transparent",
-                color: isSplit ? "var(--accent)" : "var(--text-secondary)",
+                background: isSplit ? "#EEF3FC" : "transparent",
+                color: isSplit ? "#3B68A8" : "#64748B",
               }}
             >
-              <TrendingUp className="w-5 h-5" />
+              <TrendingUp className="w-[21px] h-[21px]" strokeWidth={1.85} />
             </button>
 
             <button
               type="button"
               onClick={() => setVoiceOpen(true)}
               title="Talk to MedGuardian AI"
-              className="w-11 h-11 rounded-2xl flex items-center justify-center transition-all hover:opacity-85"
-              style={{ color: "var(--accent)" }}
+              className="w-11 h-11 rounded-[16px] flex items-center justify-center transition-all hover:bg-blue-50"
+              style={{ color: "#475569" }}
             >
-              <Heart className="w-5 h-5" />
+              <Heart className="w-[21px] h-[21px]" strokeWidth={1.85} />
             </button>
 
             <button
               type="button"
               onClick={() => setSection("knowledge")}
               title="Medical & Drug Knowledge DB"
-              className="w-11 h-11 rounded-2xl flex items-center justify-center transition-all"
+              className="w-11 h-11 rounded-[16px] flex items-center justify-center transition-all"
               style={{
-                background: section === "knowledge" ? "var(--accent-soft)" : "transparent",
-                color: section === "knowledge" ? "var(--accent)" : "var(--text-secondary)",
+                background: section === "knowledge" ? "#EEF3FC" : "transparent",
+                color: section === "knowledge" ? "#3B68A8" : "#64748B",
               }}
             >
-              <Shield className="w-5 h-5" />
+              <Shield className="w-[21px] h-[21px]" strokeWidth={1.85} />
             </button>
 
             <button
               type="button"
               onClick={() => setSection("reminders")}
               title="Daily Medicine Alarms & Check-Ups"
-              className="w-11 h-11 rounded-2xl flex items-center justify-center transition-all"
+              className="w-11 h-11 rounded-[16px] flex items-center justify-center transition-all"
               style={{
-                background: section === "reminders" ? "var(--accent-soft)" : "transparent",
-                color: section === "reminders" ? "var(--accent)" : "var(--text-secondary)",
+                background: section === "reminders" ? "#EEF3FC" : "transparent",
+                color: section === "reminders" ? "#3B68A8" : "#64748B",
               }}
             >
-              <Bell className="w-5 h-5" />
+              <Bell className="w-[21px] h-[21px]" strokeWidth={1.85} />
             </button>
           </nav>
 
-          {/* Bottom Settings Gear + Circular Profile Avatar */}
-          <div className="flex flex-col items-center gap-3.5">
+          {/* Bottom Settings Gear + Circular Profile Portrait Avatar */}
+          <div className="flex flex-col items-center gap-4">
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
               title="Color Vision (CVD) & 60+ Display Settings"
-              className="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-80"
-              style={{ color: "var(--text-secondary)" }}
+              className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-slate-100 transition-colors"
+              style={{ color: "#64748B" }}
             >
-              <Settings className="w-5 h-5" />
+              <Settings className="w-[21px] h-[21px]" strokeWidth={1.8} />
             </button>
 
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
               title={user ? `${user.full_name} — Account` : "Sign In (Google / Facebook / Email)"}
-              className="w-11 h-11 rounded-full flex items-center justify-center text-xs font-extrabold text-white shadow-md ring-2 ring-blue-100"
-              style={{ background: user ? "var(--luxury-botanical)" : "linear-gradient(135deg,#3b68a8,#1e3a8a)" }}
+              className="w-11 h-11 rounded-full overflow-hidden shadow-md ring-2 ring-blue-100 hover:scale-105 transition-transform flex items-center justify-center bg-slate-800 text-white text-xs font-bold"
             >
-              {user ? user.full_name.slice(0, 2).toUpperCase() : <LogIn className="w-4 h-4" />}
+              {user ? (
+                <span>{user.full_name.slice(0, 2).toUpperCase()}</span>
+              ) : (
+                <img src={DOC_CARDIO_IMG} alt="Sign in profile" className="w-full h-full object-cover" />
+              )}
             </button>
           </div>
         </aside>
 
-        {/* RIGHT CANVAS AREA INSIDE THE WHITE LUXURY FRAME */}
-        <div className="flex-1 flex flex-col min-w-0 p-4 sm:p-6 lg:p-7 gap-5">
-          {/* Minimal Clean Top Utility Strip */}
-          <header className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="md:hidden"><BotanicalSproutLogo /></div>
-              <div>
-                <span className="font-extrabold text-lg tracking-tight">MedGuardian</span>
-                <span className="ml-2 text-xs font-semibold hidden sm:inline" style={{ color: "var(--text-secondary)" }}>
-                  Autonomous Medical Safety, Bill &amp; Senior Care
-                </span>
-              </div>
-            </div>
-
+        {/* RIGHT CANVAS INSIDE WHITE LUXURY FRAME — FLUSH CLEAN TOP ALIGNMENT LIKE PHOTO! */}
+        <div className="flex-1 flex flex-col min-w-0 p-3.5 sm:p-5 lg:p-6 gap-5">
+          {/* Mobile-only compact brand header */}
+          <div className="flex md:hidden items-center justify-between gap-2 pb-1">
             <div className="flex items-center gap-2">
-              {section === "audit" && (
-                <button
-                  type="button"
-                  onClick={() => updateSettings({ layoutMode: settings.layoutMode === "split" ? "elder" : "split" })}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border"
-                  style={{
-                    background: isSplit ? "var(--accent-soft)" : "var(--surface-muted)",
-                    color: isSplit ? "var(--accent)" : "var(--text-primary)",
-                    borderColor: "var(--border-subtle)",
-                  }}
-                >
-                  <Cpu className="w-3.5 h-3.5" />
-                  {isSplit ? "Agent Brain: ON" : "Show Agent Brain"}
-                </button>
-              )}
-
+              <BotanicalSproutLogo />
+              <span className="font-extrabold text-base tracking-tight">MedGuardian</span>
+            </div>
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border"
+                className="p-2 rounded-full border"
                 style={{ background: "var(--surface-muted)", borderColor: "var(--border-subtle)" }}
+                aria-label="Accessibility settings"
               >
-                <Settings className="w-3.5 h-3.5" style={{ color: "var(--accent)" }} />
-                <span className="hidden sm:inline">Color &amp; 60+ Size</span>
+                <Settings className="w-4 h-4" />
               </button>
-
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold shadow-sm"
+                className="px-3 py-1.5 rounded-full text-xs font-bold"
                 style={{ background: "var(--cta-dark)", color: "var(--cta-dark-text)" }}
               >
-                {user ? (
-                  <>
-                    <span className="w-5 h-5 rounded-full bg-blue-500 text-white text-[10px] flex items-center justify-center font-black">
-                      {user.full_name.slice(0, 1).toUpperCase()}
-                    </span>
-                    <span className="max-w-[100px] truncate">{user.full_name}</span>
-                  </>
-                ) : (
-                  <>
-                    <LogIn className="w-3.5 h-3.5" />
-                    Sign In
-                  </>
-                )}
+                {user ? user.full_name.split(" ")[0] : "Sign In"}
               </button>
             </div>
-          </header>
+          </div>
 
           {launchError && (
             <div
@@ -355,12 +326,12 @@ function MedGuardianShell() {
           {/* MAIN WORKSPACE */}
           {section === "audit" && (
             <div className="space-y-6">
-              {/* Full-Width Un-Squished Luxury Bento Dashboard + Immediate Beneath-Scan Answer */}
               <HeroAndIntakeHub
                 user={user}
                 demos={demos}
                 stream={stream}
                 adherencePercent={adherencePercent}
+                isSplit={isSplit}
                 patientContext={patientContext}
                 onPatientContextChange={setPatientContext}
                 onRunDemo={(id) => void handleRunDemo(id)}
@@ -369,12 +340,14 @@ function MedGuardianShell() {
                 onOpenCamera={() => setCameraOpen(true)}
                 onOpenAlarms={() => setSection("reminders")}
                 onOpenAuth={() => setAuthOpen(true)}
+                onOpenSettings={() => setSettingsOpen(true)}
+                onToggleSplit={() => updateSettings({ layoutMode: settings.layoutMode === "split" ? "elder" : "split" })}
                 cameraImages={cameraImages}
                 onRemoveCameraImage={(idx) => setCameraImages((prev) => prev.filter((_, i) => i !== idx))}
                 scanOutputRef={scanOutputRef}
               />
 
-              {/* Split-Screen Detailed Audit Dossier (55%) + Live Agent Brain (45%) Below */}
+              {/* Split-Screen Detailed Audit Dossier + Live Agent Brain Below */}
               {(stream.auditData || stream.running || isSplit) && (
                 <div className={isSplit ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" : "space-y-6"}>
                   {stream.auditData && (
