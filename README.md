@@ -1,6 +1,6 @@
 # MedGuardian — Autonomous Medical Bill, Prescription & Safety Auditor
 
-> **A stateful, cyclic multi-agent healthcare safety, hospital billing audit, and elder-care companion** built for seniors (60+), families, and caregivers — combining live biomedical APIs, deterministic financial & dosage verification, an interactive talking AI agent, daily medicine & check-up alarms, Google/Facebook/Apple/Email accounts, and color-vision-accessible luxury design.
+> **A stateful, cyclic multi-agent healthcare safety, hospital billing audit, and elder-care companion** co-built by **Roshan Dalabehera & Google Antigravity** for seniors (60+), families, and caregivers — combining live biomedical APIs, deterministic financial & dosage verification, an interactive talking AI agent, daily medicine & check-up alarms, Google/Facebook/Apple/Email accounts, and color-vision-accessible luxury design.
 
 ---
 
@@ -31,8 +31,8 @@ Elderly patients and their families routinely manage prescriptions from multiple
 
 ## Tech Stack & Tools Used
 
-### AI Development & Agent Engineering
-- **Google Antigravity** — Primary agentic development environment used for end-to-end architecture, multi-agent engineering, automated verification, Android APK compilation, GitHub organization, and deployment setup.
+### Co-Built Collaboration (Human + AI Engineering)
+- **Roshan Dalabehera (`@roshandalabehera894-a11y`) & Google Antigravity** — Built collaboratively from concept to production: combining Roshan’s product vision, elder-first (60+) accessibility & luxury UI direction, daily care workflow design, and hackathon strategy with **Google Antigravity** as our AI engineering partner for multi-agent LangGraph implementation, biomedical API integration, automated verification (`pytest`), native Android APK packaging, GitHub management, and cloud deployment.
 
 ### AI Models, Multimodal Vision, Voice & Orchestration
 - **Google Gemini API (`google-genai` SDK)** — Multimodal Vision OCR & structured JSON extraction for prescriptions/bills, reasoning, and conversational elder-friendly voice responses (with `<untrusted_document>` prompt-injection fencing and resilient deterministic fallback).
